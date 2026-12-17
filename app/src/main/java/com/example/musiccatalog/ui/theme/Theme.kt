@@ -45,12 +45,14 @@ fun MusicCatalogTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    // Динамические цвета доступны только на Android 12 и выше.
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
+        // Если динамические цвета недоступны или выключены, используется выбранная тема приложения.
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
