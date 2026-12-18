@@ -9,7 +9,7 @@ import androidx.room.Query
 import com.example.musiccatalog.data.model.FavoriteTrack
 import kotlinx.coroutines.flow.Flow
 
-// Интерфейс для работы с избранным
+// Інтерфейс для роботи з обраним
 @Dao
 interface FavoriteTrackDao{
 

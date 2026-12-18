@@ -9,19 +9,19 @@ import androidx.room.Update
 import com.example.musiccatalog.data.model.Playlist
 import kotlinx.coroutines.flow.Flow
 
-// Интерфейс для работы с таблицей
+// Інтерфейс для роботи з таблицею
 @Dao
 interface PlaylistDao {
 
     @Query("SELECT * FROM playlists ORDER BY name ASC")
-    fun getAllPlaylists(): Flow<List<Playlist>> // Список плейлистов
+    fun getAllPlaylists(): Flow<List<Playlist>> // Список плейлістів
 
-    @Insert // Добавить
+    @Insert // Додати
     suspend fun insertPlaylist(playlist: Playlist)
 
-    @Update // Обновить
+    @Update // Оновити
     suspend fun updatePlaylist(playlist: Playlist)
 
-    @Delete // Удалить
+    @Delete // Видалити
     suspend fun deletePlaylist(playlist: Playlist)
 }

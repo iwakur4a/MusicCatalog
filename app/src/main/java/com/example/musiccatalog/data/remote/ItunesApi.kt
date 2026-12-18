@@ -9,11 +9,11 @@ import retrofit2.http.Query
 
 
 interface ItunesApi{
-    // Относительный адрес объединяется с baseUrl из RetrofitInstance
+    // Відносна адреса об’єднується з baseUrl з RetrofitInstance
     @GET("search")
-    suspend fun searchTrack( // Поиск треков
+    suspend fun searchTrack( // Пошук треків
         @Query("term") term: String,
-        // Остальные параметры задают регион и формат результатов поиска
+        // Решта параметрів задають регіон і формат результатів пошуку
         @Query("country") country: String = "US",
         @Query("media") media: String = "music",
         @Query("entity") entity: String = "song",
@@ -21,7 +21,7 @@ interface ItunesApi{
     ): ItunesResponse
 
     @GET("search")
-    suspend fun searchArtist( // Поиск исполнителей
+    suspend fun searchArtist( // Пошук виконавців
         @Query("term") term: String,
         @Query("country") country: String = "US",
         @Query("entity") entity: String = "musicArtist",
@@ -29,18 +29,18 @@ interface ItunesApi{
     ): ArtistResponse
 
     @GET("lookup")
-    suspend fun lookupAlbums( // Получение альбомов по исполнителям
+    suspend fun lookupAlbums( // Отримання альбомів за виконавцями
         @Query("id") artistId: Long,
         @Query("entity") entity: String = "album"
     ): AlbumResponse
 
     @GET("lookup")
-    suspend fun lookupTrack( // Получение подробностей трека
+    suspend fun lookupTrack( // Отримання подробиць треку
         @Query("id") trackId: Long
     ): ItunesResponse
 
     @GET("lookup")
-    suspend fun lookupAlbumTracks( // Получение треков альбома
+    suspend fun lookupAlbumTracks( // Отримання треків альбому
         @Query("id") collectionId: Long,
         @Query("entity") entity: String = "song"
     ): ItunesResponse

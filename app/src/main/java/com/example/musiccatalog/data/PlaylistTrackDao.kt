@@ -8,7 +8,7 @@ import com.example.musiccatalog.data.model.PlaylistTrack
 import kotlinx.coroutines.flow.Flow
 
 
-// Интерфейс для работы с треками плейлистов
+// Інтерфейс для роботи з треками плейлістів
 @Dao
 interface PlaylistTrackDao{
 

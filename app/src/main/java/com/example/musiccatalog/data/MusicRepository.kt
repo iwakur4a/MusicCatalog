@@ -14,7 +14,7 @@ class MusicRepository(
     private val playlistTrackDao: PlaylistTrackDao,
     private val favoriteTrackDao: FavoriteTrackDao
     ){
-    // Передача названий в API
+    // Передача назв до API
     suspend fun searchTracks(query: String) =
         RetrofitInstance.api.searchTrack(query)
 
@@ -24,20 +24,20 @@ class MusicRepository(
     }
     
 
-    // Передача id в API
+    // Передача id до API
     suspend fun getArtistAlbums(artistId: Long) =
         RetrofitInstance.api.lookupAlbums(artistId)
 
-    // Получение подробностей трека
+    // Отримання подробиць треку
     suspend fun getTrackDetails(trackId: Long) =
         RetrofitInstance.api.lookupTrack(trackId)
 
-    // Получение треков альбома
+    // Отримання треків альбому
     suspend fun getAlbumTracks(collectionId: Long) =
         RetrofitInstance.api.lookupAlbumTracks(collectionId)
     
     
-    // Работа с плейлистами в базе данных
+    // Робота з плейлістами в базі даних
     fun getAllPlaylists(): Flow<List<Playlist>> =
         playlistDao.getAllPlaylists()
 
@@ -54,7 +54,7 @@ class MusicRepository(
         playlistDao.deletePlaylist(playlist)
     
         
-    // Работа с треками плейлистов
+    // Робота з треками плейлістів
     fun getPlaylistTracks(playlistId: Int): Flow<List<PlaylistTrack>> =
         playlistTrackDao.getPlaylistTracks(playlistId)
 
@@ -67,7 +67,7 @@ class MusicRepository(
         playlistTrackDao.deleteTrack(playlistId, trackId)
     
     
-    // Работа с избранным
+    // Робота з обраним
     fun getFavoriteTracks(): Flow<List<FavoriteTrack>> =
         favoriteTrackDao.getFavoriteTracks()
 

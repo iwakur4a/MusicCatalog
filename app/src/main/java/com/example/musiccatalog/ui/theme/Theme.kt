@@ -27,7 +27,7 @@ private val LightColorScheme = lightColorScheme(
     secondary = PurpleGrey40,
     tertiary = Pink40
 
-    /* Other default colors to override
+    /* Інші стандартні кольори для перевизначення
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFFBFE),
     onPrimary = Color.White,
@@ -41,18 +41,18 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun MusicCatalogTheme(
     darkTheme: Boolean = true,
-    // Dynamic color is available on Android 12+
+    // Динамічний колір доступний на Android 12+
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    // Динамические цвета доступны только на Android 12 и выше.
+    // Динамічні кольори доступні лише на Android 12 і вище.
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        // Если динамические цвета недоступны или выключены, используется выбранная тема приложения.
+        // Якщо динамічні кольори недоступні або вимкнені, використовується вибрана тема застосунку.
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }

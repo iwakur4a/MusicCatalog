@@ -4,7 +4,7 @@ package com.example.musiccatalog.data.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-// Избранные треки
+// Обрані треки
 @Entity(tableName = "favorite_tracks")
 data class FavoriteTrack(
     @PrimaryKey

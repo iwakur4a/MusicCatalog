@@ -61,7 +61,7 @@ fun SearchScreen(
     modifier: Modifier = Modifier,
     viewModel: SearchViewModel = viewModel()
 ) {
-    // Состояния ViewModel читаются экраном и автоматически обновляют интерфейс
+    // Стани ViewModel зчитуються екраном і автоматично оновлюють інтерфейс
     val tracks = viewModel.tracks
     val artists = viewModel.artists
     val isLoading = viewModel.isLoading
@@ -73,13 +73,13 @@ fun SearchScreen(
     var searchType by remember {mutableStateOf(0)}
     var newPlaylistName by remember {mutableStateOf("")}
 
-    // Отдельное состояние для выбранного элемента списка
+    // Окремий стан для вибраного елемента списку
     var selectedTrack by remember {mutableStateOf<Track?>(null)}
     var selectedArtist by remember {mutableStateOf<Artist?>(null)}
     var selectedPlaylist by remember {mutableStateOf<Playlist?>(null)}
     var selectedAlbum by remember {mutableStateOf<Album?>(null)}
 
-    // Загрузка треков выбранного плейлиста
+    // Завантаження треків вибраного плейліста
     val playlistTracksFlow = remember(selectedPlaylist?.id) {
         selectedPlaylist?.let {
             viewModel.getPlaylistTracks(it.id)
@@ -101,7 +101,7 @@ fun SearchScreen(
 
     Column(modifier = modifier.padding(16.dp)) {
 
-        // Если элемент не выбран — показываем каталог
+        // Якщо елемент не вибрано — показуємо каталог
         if (selectedTrack == null && selectedArtist == null && selectedPlaylist == null && selectedAlbum == null){
 
             Text("MusicCatalog")
@@ -116,29 +116,29 @@ fun SearchScreen(
                 Tab(
                     selected = searchType == 1,
                     onClick = {searchType = 1},
-                    text = {Text("Исполнители")}
+                    text = {Text("Виконавці")}
                 )
 
                 Tab(
                     selected = searchType == 2,
                     onClick = {searchType = 2},
-                    text = {Text("Плейлисты")}
+                    text = {Text("Плейлісти")}
                 )
                 Tab(
                     selected = searchType == 3,
                     onClick = {searchType = 3},
-                    text = {Text("Избранное")}
+                    text = {Text("Обране")}
                 )
             }
 
-            // Вкладка плейлистов
+            // Вкладка плейлістів
             if (searchType == 2){
 
                 OutlinedTextField(
                     modifier = Modifier.fillMaxWidth(),
                     value = newPlaylistName,
                     onValueChange = {newPlaylistName = it},
-                    label = {Text("Название плейлиста")},
+                    label = {Text("Назва плейліста")},
                     singleLine = true
                 )
 
@@ -150,11 +150,11 @@ fun SearchScreen(
                     enabled = newPlaylistName.isNotBlank(),
                     modifier = Modifier.fillMaxWidth()
                 ){
-                    Text("Создать плейлист")
+                    Text("Створити плейліст")
                 }
 
                 if (playlists.isEmpty()){
-                    Text("Плейлистов пока нет")
+                    Text("Плейлістів ще немає")
                 }
                 else {
                     LazyColumn(modifier = Modifier.weight(1f)){
@@ -176,7 +176,7 @@ fun SearchScreen(
             else if (searchType == 3){
 
                 if (favoriteTracks.isEmpty()){
-                    Text("Избранного пока нет")
+                    Text("Обраного ще немає")
                 }
                 else {
                     LazyColumn(modifier = Modifier.weight(1f)){
@@ -205,24 +205,24 @@ fun SearchScreen(
                 }
             }
 
-            // Вкладки треков и исполнителей
+            // Вкладки треків і виконавців
             else{
 
                 OutlinedTextField(
                     modifier = Modifier.fillMaxWidth(),
                     value = searchQuery,
                     onValueChange = {searchQuery = it},
-                    label = {Text("Поиск музыки")}
+                    label = {Text("Пошук музики")}
                 )
 
                 if (searchQuery.isEmpty()) {
-                    Text("Что ищем")
+                    Text("Що шукаємо")
                 }
                 else {
-                    Text("Ищем $searchQuery")
+                    Text("Шукаємо $searchQuery")
 
                     Button(onClick = {searchQuery = ""}){
-                        Text("Очистить")
+                        Text("Очистити")
                     }
                 }
 
@@ -236,7 +236,7 @@ fun SearchScreen(
                         }
                     }
                 ){
-                    Text("найти")
+                    Text("знайти")
                 }
 
                 if (isLoading){
@@ -244,10 +244,10 @@ fun SearchScreen(
                 }
 
                 if (errorMessage != null){
-                    Text("Ошибка: $errorMessage")
+                    Text("Помилка: $errorMessage")
                 }
 
-                // LazyColumn создаёт элементы списка только для видимой части результата
+                // LazyColumn створює елементи списку лише для видимої частини результату
                 LazyColumn(modifier = Modifier.weight(1f)) {
 
                     if (searchType == 0){
@@ -268,7 +268,7 @@ fun SearchScreen(
                                 ){
                                     AsyncImage(
                                         model = track.artworkUrl100,
-                                        contentDescription = "Обложка трека",
+                                        contentDescription = "Обкладинка треку",
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier
                                             .size(100.dp)
@@ -278,9 +278,9 @@ fun SearchScreen(
                                     Column(
                                         modifier = Modifier.weight(1f)
                                     ){
-                                        Text(track.trackName ?: "Без названия")
-                                        Text(track.artistName ?: "Неизвестный исполнитель")
-                                        Text(track.collectionName ?: "Альбом неизвестен")
+                                        Text(track.trackName ?: "Без назви")
+                                        Text(track.artistName ?: "Невідомий виконавець")
+                                        Text(track.collectionName ?: "Альбом невідомий")
                                     }
                                 }
                             }
@@ -304,8 +304,8 @@ fun SearchScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ){
                                     Column{
-                                        Text(artist.artistName ?: "Неизвестный исполнитель")
-                                        Text(artist.primaryGenreName ?: "Жанр неизвестен")
+                                        Text(artist.artistName ?: "Невідомий виконавець")
+                                        Text(artist.primaryGenreName ?: "Жанр невідомий")
                                     }
                                 }
                             }
@@ -316,7 +316,7 @@ fun SearchScreen(
 
         }
 
-        // Подробности трека
+        // Подробиці треку
         else if (selectedTrack != null) {
 
             val track = viewModel.trackDetails ?: selectedTrack!!
@@ -326,14 +326,14 @@ fun SearchScreen(
             }
 
             if (errorMessage != null){
-                Text("Ошибка: $errorMessage")
+                Text("Помилка: $errorMessage")
             }
 
-            Text("Подробности трека")
+            Text("Подробиці треку")
 
             AsyncImage(
                 model = track.artworkUrl100,
-                contentDescription = "Обложка трека",
+                contentDescription = "Обкладинка треку",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -341,21 +341,21 @@ fun SearchScreen(
                     .clip(RoundedCornerShape(12.dp))
             )
 
-            Text(track.trackName ?: "Без названия")
-            Text(track.artistName ?: "Неизвестный исполнитель")
-            Text(track.collectionName ?: "Альбом неизвестен")
-            Text("Дополнительная информация")
-            Text("Жанр: ${track.primaryGenreName ?: "Неизвестен"}")
-            Text("Дата выпуска: ${track.releaseDate?.take(10) ?: "Неизвестна"}")
-            Text("Продолжительность: ${track.trackTimeMillis?.let {
+            Text(track.trackName ?: "Без назви")
+            Text(track.artistName ?: "Невідомий виконавець")
+            Text(track.collectionName ?: "Альбом невідомий")
+            Text("Додаткова інформація")
+            Text("Жанр: ${track.primaryGenreName ?: "Невідомий"}")
+            Text("Дата випуску: ${track.releaseDate?.take(10) ?: "Невідома"}")
+            Text("Тривалість: ${track.trackTimeMillis?.let {
                 val minutes = it / 60000
                 val seconds = (it % 60000) / 1000
                 "%d:%02d".format(minutes, seconds)
-            } ?: "Неизвестна"}")
-            Text("Номер трека: ${track.trackNumber ?: "Неизвестен"}")
-            Text("Диск: ${track.discNumber ?: "Неизвестен"}")
-            Text("Страна: ${track.country ?: "Неизвестна"}")
-            Text("Тип: ${track.kind ?: "Неизвестен"}")
+            } ?: "Невідома"}")
+            Text("Номер треку: ${track.trackNumber ?: "Невідомий"}")
+            Text("Диск: ${track.discNumber ?: "Невідомий"}")
+            Text("Країна: ${track.country ?: "Невідома"}")
+            Text("Тип: ${track.kind ?: "Невідомий"}")
 
             val isFavorite = favoriteTracks.any {it.trackId == track.trackId}
 
@@ -372,13 +372,13 @@ fun SearchScreen(
                 },
                 enabled = track.trackId != null
             ){
-                Text(if (isFavorite) "Удалить из избранного" else "В избранное")
+                Text(if (isFavorite) "Видалити з обраного" else "До обраного")
             }
 
-            Text("Добавить в плейлист")
+            Text("Додати до плейліста")
 
             if (playlists.isEmpty()){
-                Text("Сначала создай плейлист")
+                Text("Спочатку створіть плейліст")
             }
             else {
                 LazyColumn(
@@ -410,14 +410,14 @@ fun SearchScreen(
             }
         }
 
-        // Подробности альбома
+        // Подробиці альбому
         else if (selectedAlbum != null) {
 
-            Text("Подробности альбома")
+            Text("Подробиці альбому")
 
             AsyncImage(
                 model = selectedAlbum!!.artworkUrl100,
-                contentDescription = "Обложка альбома",
+                contentDescription = "Обкладинка альбому",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -425,22 +425,22 @@ fun SearchScreen(
                     .clip(RoundedCornerShape(12.dp))
             )
 
-            Text(selectedAlbum!!.collectionName ?: "Без названия")
-            Text(selectedAlbum!!.artistName ?: "Неизвестный исполнитель")
-            Text("Год выпуска: ${selectedAlbum!!.releaseDate?.take(4) ?: "Неизвестен"}")
-            Text("Количество треков: ${selectedAlbum!!.trackCount ?: 0}")
-            Text("Треки альбома")
+            Text(selectedAlbum!!.collectionName ?: "Без назви")
+            Text(selectedAlbum!!.artistName ?: "Невідомий виконавець")
+            Text("Рік випуску: ${selectedAlbum!!.releaseDate?.take(4) ?: "Невідомий"}")
+            Text("Кількість треків: ${selectedAlbum!!.trackCount ?: 0}")
+            Text("Треки альбому")
 
             if (isLoading && albumTracks.isEmpty()){
                 CircularProgressIndicator()
             }
 
             if (errorMessage != null){
-                Text("Ошибка: $errorMessage")
+                Text("Помилка: $errorMessage")
             }
 
             if (albumTracks.isEmpty() && !isLoading){
-                Text("Треки не найдены")
+                Text("Треки не знайдено")
             }
             else {
                 LazyColumn(
@@ -463,13 +463,13 @@ fun SearchScreen(
                                 Column(
                                     modifier = Modifier.weight(1f)
                                 ){
-                                    Text(track.trackName ?: "Без названия")
-                                    Text(track.artistName ?: "Неизвестный исполнитель")
+                                    Text(track.trackName ?: "Без назви")
+                                    Text(track.artistName ?: "Невідомий виконавець")
                                     Text(track.trackTimeMillis?.let {
                                         val minutes = it / 60000
                                         val seconds = (it % 60000) / 1000
                                         "%d:%02d".format(minutes, seconds)
-                                    } ?: "Продолжительность неизвестна")
+                                    } ?: "Тривалість невідома")
                                 }
                             }
                         }
@@ -484,14 +484,14 @@ fun SearchScreen(
             }
         }
 
-        // Содержимое выбранного плейлиста
+        // Вміст вибраного плейліста
         else if (selectedPlaylist != null) {
 
-            Text("Плейлист")
+            Text("Плейліст")
             Text(selectedPlaylist!!.name)
 
             if (playlistTracks.isEmpty()){
-                Text("В этом плейлисте пока нет треков")
+                Text("У цьому плейлісті ще немає треків")
             }
             else {
                 LazyColumn(
@@ -531,21 +531,21 @@ fun SearchScreen(
             }
         }
 
-        // Подробности исполнителя
+        // Подробиці виконавця
         else if (selectedArtist != null) {
 
-            Text("Подробности исполнителя")
+            Text("Подробиці виконавця")
 
-            Text(selectedArtist?.artistName ?: "Неизвестный исполнитель")
-            Text(selectedArtist?.primaryGenreName ?: "Жанр неизвестен")
-            Text("Альбомы")
+            Text(selectedArtist?.artistName ?: "Невідомий виконавець")
+            Text(selectedArtist?.primaryGenreName ?: "Жанр невідомий")
+            Text("Альбоми")
 
             if (isLoading){
                 CircularProgressIndicator()
             }
 
             if (errorMessage != null){
-                Text("Ошибка: $errorMessage")
+                Text("Помилка: $errorMessage")
             }
 
             LazyColumn(
@@ -576,9 +576,9 @@ fun SearchScreen(
                             Column(
                                 modifier = Modifier.padding(start = 12.dp)
                             ){
-                                Text(album.collectionName ?: "Без названия")
-                                Text(album.releaseDate?.take(4) ?: "Год неизвестен")
-                                Text("Треков: ${album.trackCount ?: 0}")
+                                Text(album.collectionName ?: "Без назви")
+                                Text(album.releaseDate?.take(4) ?: "Рік невідомий")
+                                Text("Треків: ${album.trackCount ?: 0}")
                             }
                         }
                     }
@@ -594,7 +594,7 @@ fun SearchScreen(
     }
 }
 
-// Отображение отдельного плейлиста
+// Відображення окремого плейліста
 @Composable
 fun PlaylistItem(
     playlist: Playlist,
@@ -620,13 +620,13 @@ fun PlaylistItem(
             )
 
             Button(onClick = onDelete){
-                Text("Удалить")
+                Text("Видалити")
             }
         }
     }
 }
 
-// Отображение трека внутри плейлиста
+// Відображення треку всередині плейліста
 @Composable
 fun PlaylistTrackItem(
     onOpen: () -> Unit,
@@ -648,7 +648,7 @@ fun PlaylistTrackItem(
         ){
             AsyncImage(
                 model = track.artworkUrl100,
-                contentDescription = "Обложка трека",
+                contentDescription = "Обкладинка треку",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(70.dp)
@@ -658,20 +658,20 @@ fun PlaylistTrackItem(
             Column(
                 modifier = Modifier.weight(1f)
             ){
-                Text(track.trackName ?: "Без названия")
-                Text(track.artistName ?: "Неизвестный исполнитель")
-                Text(track.collectionName ?: "Альбом неизвестен")
+                Text(track.trackName ?: "Без назви")
+                Text(track.artistName ?: "Невідомий виконавець")
+                Text(track.collectionName ?: "Альбом невідомий")
             }
 
             Button(onClick = onDelete){
-                Text("Удалить")
+                Text("Видалити")
             }
         }
     }
 }
 
 
-// Отображение трека в избранном
+// Відображення треку в обраному
 @Composable
 fun FavoriteTrackItem(
     onOpen: () -> Unit,
@@ -693,7 +693,7 @@ fun FavoriteTrackItem(
         ){
             AsyncImage(
                 model = track.artworkUrl100,
-                contentDescription = "Обложка трека",
+                contentDescription = "Обкладинка треку",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(70.dp)
@@ -703,13 +703,13 @@ fun FavoriteTrackItem(
             Column(
                 modifier = Modifier.weight(1f)
             ){
-                Text(track.trackName ?: "Без названия")
-                Text(track.artistName ?: "Неизвестный исполнитель")
-                Text(track.collectionName ?: "Альбом неизвестен")
+                Text(track.trackName ?: "Без назви")
+                Text(track.artistName ?: "Невідомий виконавець")
+                Text(track.collectionName ?: "Альбом невідомий")
             }
 
             Button(onClick = onDelete){
-                Text("Удалить")
+                Text("Видалити")
             }
         }
     }

@@ -5,13 +5,13 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 
 object RetrofitInstance{
-    // Один Retrofit-клиент создаётся для всего приложения
+    // Один Retrofit-клієнт створюється для всього застосунку
     private val retrofit = Retrofit.Builder()
         .baseUrl("https://itunes.apple.com/")
-        // Gson преобразует JSON ответы API в Kotlin модели
+        // Gson перетворює JSON-відповіді API на моделі Kotlin
         .addConverterFactory(GsonConverterFactory.create())
         .build()
     
-    // API интерфейс создаётся Retrofit один раз и переиспользуется в приложении
+    // API-інтерфейс створюється Retrofit один раз і повторно використовується в застосунку
     val api: ItunesApi = retrofit.create(ItunesApi::class.java)
 }

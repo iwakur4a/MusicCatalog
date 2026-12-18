@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
+   Приклад файла правил екстрагування даних; розкоментуйте та налаштуйте за потреби.
    See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+   для подробиць.
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <!-- TODO: Використовуйте <include> і <exclude>, щоб керувати резервним копіюванням.
         <include .../>
         <exclude .../>
         -->

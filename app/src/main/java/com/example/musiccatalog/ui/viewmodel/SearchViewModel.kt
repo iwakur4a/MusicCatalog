@@ -27,7 +27,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
         database.favoriteTrackDao()
     )
     
-    // Состояние экрана хранится в ViewModel и обновляется через Compose
+    // Стан екрана зберігається у ViewModel і оновлюється через Compose
     var tracks by mutableStateOf<List<Track>>(emptyList())
         private set
     var artists by mutableStateOf<List<Artist>>(emptyList())
@@ -35,30 +35,30 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     var albums by mutableStateOf<List<Album>>(emptyList())
         private set
 
-    // Подробности выбранного трека
+    // Подробиці вибраного треку
     var trackDetails by mutableStateOf<Track?>(null)
         private set
 
-    // Треки выбранного альбома
+    // Треки вибраного альбому
     var albumTracks by mutableStateOf<List<Track>>(emptyList())
         private set
     
-    // Показывает, выполняется ли запрос
+    // Показує, чи виконується запит
     var isLoading by mutableStateOf(false)
         private set
     
-    // Хранит текст ошибки для отображения на экране
+    // Зберігає текст помилки для відображення на екрані
     var errorMessage by mutableStateOf<String?>(null)
         private set
     
-    // Плейлисты
+    // Плейлісти
     val playlists: Flow<List<Playlist>> = repository.getAllPlaylists()
 
-    // Избранные треки
+    // Обрані треки
     val favoriteTracks: Flow<List<FavoriteTrack>> = repository.getFavoriteTracks()
 
     
-    // Создание плейлиста
+    // Створення плейліста
     fun createPlaylist(name: String) {
         if (name.isBlank()) return
 
@@ -70,7 +70,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
     
     
-    // Удаление плейлиста
+    // Видалення плейліста
     fun deletePlaylist(playlist: Playlist) {
         viewModelScope.launch {
             repository.deletePlaylist(playlist)
@@ -78,7 +78,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
     
-    // Переименование плейлиста
+    // Перейменування плейліста
     fun renamePlaylist(playlist: Playlist, newName: String) {
         if (newName.isBlank()) return
 
@@ -90,7 +90,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
     
-    // Поиск треков
+    // Пошук треків
     fun search(query: String){
         if (query.isBlank()) return
         
@@ -102,7 +102,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
                 tracks = repository.searchTracks(query).results
             }
             catch(e: Exception){
-                errorMessage = e.message ?: "Неизвестная ошибка"
+                errorMessage = e.message ?: "Невідома помилка"
             }
             finally{
                 isLoading = false
@@ -122,7 +122,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
                 artists = repository.searchArtists(query).results
             }
             catch (e: Exception) {
-                errorMessage = e.message ?: "Неизвестная ошибка"
+                errorMessage = e.message ?: "Невідома помилка"
             }
             finally {
                 isLoading = false
@@ -141,7 +141,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
                     .filter{it.collectionId != null}
             }
             catch (e: Exception){
-                errorMessage = e.message ?: "Неизвестная ошибка"
+                errorMessage = e.message ?: "Невідома помилка"
             }
             finally{
                 isLoading = false
@@ -150,7 +150,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
 
-    // Получение подробностей трека
+    // Отримання подробиць треку
     fun loadTrackDetails(trackId: Long){
         viewModelScope.launch{
             trackDetails = null
@@ -162,7 +162,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
                     .firstOrNull {it.trackId == trackId}
             }
             catch (e: Exception){
-                errorMessage = e.message ?: "Не удалось загрузить подробности трека"
+                errorMessage = e.message ?: "Не вдалося завантажити подробиці треку"
             }
             finally{
                 isLoading = false
@@ -171,7 +171,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
 
-    // Получение треков альбома
+    // Отримання треків альбому
     fun loadAlbumTracks(collectionId: Long){
         viewModelScope.launch{
             albumTracks = emptyList()
@@ -183,7 +183,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
                     .filter {it.trackId != null}
             }
             catch (e: Exception){
-                errorMessage = e.message ?: "Не удалось загрузить треки альбома"
+                errorMessage = e.message ?: "Не вдалося завантажити треки альбому"
             }
             finally{
                 isLoading = false
@@ -192,13 +192,13 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
     
     
-    // Получение треков конкретного плейлиста
+    // Отримання треків конкретного плейліста
     fun getPlaylistTracks(playlistId: Int): Flow<List<PlaylistTrack>> {
         return repository.getPlaylistTracks(playlistId)
     }
 
 
-    // Добавление трека в плейлист
+    // Додавання треку до плейліста
     fun addTrackToPlaylist(track: Track, playlistId: Int) {
         val trackId = track.trackId ?: return
 
@@ -218,7 +218,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
 
-    // Удаление трека из плейлиста
+    // Видалення треку з плейліста
     fun removeTrackFromPlaylist(playlistId: Int, trackId: Long) {
         viewModelScope.launch {
             repository.deleteTrack(playlistId, trackId)
@@ -226,7 +226,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
     
     
-    // Добавление трека в избранное
+    // Додавання треку до обраного
     fun addToFavorites(track: Track) {
         val trackId = track.trackId ?: return
 
@@ -245,7 +245,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
 
-    // Удаление из избранного
+    // Видалення з обраного
     fun removeFromFavorites(track: FavoriteTrack) {
         viewModelScope.launch {
             repository.deleteFavorite(track)
@@ -253,7 +253,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     }
 
 
-    // Проверка, находится ли трек в избранном
+    // Перевірка, чи знаходиться трек в обраному
     suspend fun isFavorite(trackId: Long): Boolean {
         return repository.isFavorite(trackId)
     }
