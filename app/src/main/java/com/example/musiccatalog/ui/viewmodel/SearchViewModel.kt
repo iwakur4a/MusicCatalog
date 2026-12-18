@@ -13,6 +13,7 @@ import com.example.musiccatalog.data.model.Artist
 import com.example.musiccatalog.data.model.Album
 import com.example.musiccatalog.data.model.Playlist
 import com.example.musiccatalog.data.model.PlaylistTrack
+import com.example.musiccatalog.data.model.FavoriteTrack
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -20,10 +21,11 @@ import kotlinx.coroutines.launch
 
 class SearchViewModel(application: Application) : AndroidViewModel(application){
     private val database = AppDatabase.getDatabase(application)
-    private val repository = MusicRepository(
+   private val repository = MusicRepository(
     database.playlistDao(),
-    database.playlistTrackDao()
-        )
+    database.playlistTrackDao(),
+    database.favoriteTrackDao()
+    )
     
     // Состояние экрана хранится в ViewModel и обновляется через Compose
     var tracks by mutableStateOf<List<Track>>(emptyList())
@@ -43,6 +45,9 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     
     // Плейлисты
     val playlists: Flow<List<Playlist>> = repository.getAllPlaylists()
+
+    // Избранные треки
+    val favoriteTracks: Flow<List<FavoriteTrack>> = repository.getFavoriteTracks()
 
     
     // Создание плейлиста
@@ -171,5 +176,37 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
             repository.deleteTrack(playlistId, trackId)
         }
     }
-        
+    
+    
+    // Добавление трека в избранное
+    fun addToFavorites(track: Track) {
+        val trackId = track.trackId ?: return
+
+        viewModelScope.launch {
+            repository.insertFavorite(
+                FavoriteTrack(
+                    trackId = trackId,
+                    trackName = track.trackName,
+                    artistName = track.artistName,
+                    collectionName = track.collectionName,
+                    artworkUrl100 = track.artworkUrl100,
+                    previewUrl = track.previewUrl
+                )
+            )
+        }
+    }
+
+
+    // Удаление из избранного
+    fun removeFromFavorites(track: FavoriteTrack) {
+        viewModelScope.launch {
+            repository.deleteFavorite(track)
+        }
+    }
+
+
+    // Проверка, находится ли трек в избранном
+    suspend fun isFavorite(trackId: Long): Boolean {
+        return repository.isFavorite(trackId)
+    }
 }

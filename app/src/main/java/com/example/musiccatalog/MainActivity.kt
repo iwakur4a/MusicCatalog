@@ -38,6 +38,7 @@ import com.example.musiccatalog.ui.theme.MusicCatalogTheme
 import com.example.musiccatalog.ui.viewmodel.SearchViewModel
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import com.example.musiccatalog.data.model.FavoriteTrack
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,6 +66,7 @@ fun SearchScreen(
     val isLoading = viewModel.isLoading
     val errorMessage = viewModel.errorMessage
     val playlists by viewModel.playlists.collectAsState(initial = emptyList())
+    val favoriteTracks by viewModel.favoriteTracks.collectAsState(initial = emptyList())
 
     var searchQuery by remember {mutableStateOf("")}
     var searchType by remember {mutableStateOf(0)}
@@ -111,6 +113,11 @@ fun SearchScreen(
                     onClick = {searchType = 2},
                     text = {Text("Плейлисты")}
                 )
+                Tab(
+                    selected = searchType == 3,
+                    onClick = {searchType = 3},
+                    text = {Text("Избранное")}
+                )
             }
 
             // Вкладка плейлистов
@@ -125,7 +132,7 @@ fun SearchScreen(
                 )
 
                 Button(
-                    onClick ={
+                    onClick = {
                         viewModel.createPlaylist(newPlaylistName)
                         newPlaylistName = ""
                     },
@@ -149,6 +156,25 @@ fun SearchScreen(
                                 },
                                 onDelete = {
                                     viewModel.deletePlaylist(playlist)
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+            else if (searchType == 3){
+
+                if (favoriteTracks.isEmpty()){
+                    Text("Избранного пока нет")
+                }
+                else {
+                    LazyColumn(modifier = Modifier.weight(1f)){
+                        items(favoriteTracks, key = {it.trackId}) { track ->
+
+                            FavoriteTrackItem(
+                                track = track,
+                                onDelete = {
+                                    viewModel.removeFromFavorites(track)
                                 }
                             )
                         }
@@ -366,6 +392,24 @@ fun SearchScreen(
             Text(track.trackName ?: "Без названия")
             Text(track.artistName ?: "Неизвестный исполнитель")
             Text(track.collectionName ?: "Альбом неизвестен")
+            
+            val isFavorite = favoriteTracks.any {it.trackId == track.trackId}
+
+            Button(
+                onClick = {
+                    if (isFavorite){
+                        favoriteTracks.find {it.trackId == track.trackId}?.let{
+                            viewModel.removeFromFavorites(it)
+                        }
+                    }
+                    else{
+                        viewModel.addToFavorites(track)
+                    }
+                },
+                enabled = track.trackId != null
+            ){
+                Text(if (isFavorite) "Удалить из избранного" else "В избранное")
+            }
 
             Text("Добавить в плейлист")
 
@@ -437,6 +481,49 @@ fun PlaylistItem(
 @Composable
 fun PlaylistTrackItem(
     track: PlaylistTrack,
+    onDelete: () -> Unit
+){
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+    ){
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ){
+            AsyncImage(
+                model = track.artworkUrl100,
+                contentDescription = "Обложка трека",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(70.dp)
+                    .clip(RoundedCornerShape(8.dp))
+            )
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ){
+                Text(track.trackName ?: "Без названия")
+                Text(track.artistName ?: "Неизвестный исполнитель")
+                Text(track.collectionName ?: "Альбом неизвестен")
+            }
+
+            Button(onClick = onDelete){
+                Text("Удалить")
+            }
+        }
+    }
+}
+
+
+// Отображение трека в избранном
+@Composable
+fun FavoriteTrackItem(
+    track: FavoriteTrack,
     onDelete: () -> Unit
 ){
     Card(

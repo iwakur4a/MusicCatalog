@@ -4,12 +4,14 @@ import com.example.musiccatalog.data.remote.RetrofitInstance
 import com.example.musiccatalog.data.model.ArtistResponse
 import com.example.musiccatalog.data.model.Playlist
 import com.example.musiccatalog.data.model.PlaylistTrack
+import com.example.musiccatalog.data.model.FavoriteTrack
 import kotlinx.coroutines.flow.Flow
 
 
 class MusicRepository(
     private val playlistDao: PlaylistDao,
-    private val playlistTrackDao: PlaylistTrackDao
+    private val playlistTrackDao: PlaylistTrackDao,
+    private val favoriteTrackDao: FavoriteTrackDao
     ){
     // Передача названий в API
     suspend fun searchTracks(query: String) =
@@ -47,9 +49,28 @@ class MusicRepository(
     fun getPlaylistTracks(playlistId: Int): Flow<List<PlaylistTrack>> =
         playlistTrackDao.getPlaylistTracks(playlistId)
 
+
     suspend fun insertTrack(track: PlaylistTrack) =
         playlistTrackDao.insertTrack(track)
 
+
     suspend fun deleteTrack(playlistId: Int, trackId: Long) =
         playlistTrackDao.deleteTrack(playlistId, trackId)
+    
+    
+    // Работа с избранным
+    fun getFavoriteTracks(): Flow<List<FavoriteTrack>> =
+        favoriteTrackDao.getFavoriteTracks()
+
+
+    suspend fun insertFavorite(track: FavoriteTrack) =
+        favoriteTrackDao.insertFavorite(track)
+
+
+    suspend fun deleteFavorite(track: FavoriteTrack) =
+        favoriteTrackDao.deleteFavorite(track)
+
+
+    suspend fun isFavorite(trackId: Long): Boolean =
+        favoriteTrackDao.isFavorite(trackId)
 }

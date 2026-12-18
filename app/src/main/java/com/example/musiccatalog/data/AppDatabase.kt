@@ -1,3 +1,4 @@
+
 package com.example.musiccatalog.data
 
 import android.content.Context
@@ -8,17 +9,18 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.musiccatalog.data.model.Playlist
 import com.example.musiccatalog.data.model.PlaylistTrack
-
+import com.example.musiccatalog.data.model.FavoriteTrack
 
 @Database(
-    entities = [Playlist::class, PlaylistTrack::class],
-    version = 2,
+    entities = [Playlist::class, PlaylistTrack::class, FavoriteTrack::class],
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase(){
 
     abstract fun playlistDao(): PlaylistDao
     abstract fun playlistTrackDao(): PlaylistTrackDao
+    abstract fun favoriteTrackDao(): FavoriteTrackDao
 
     companion object{
         @Volatile
@@ -47,6 +49,21 @@ abstract class AppDatabase : RoomDatabase(){
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3){
+            override fun migrate(database: SupportSQLiteDatabase){
+                database.execSQL("""
+                    CREATE TABLE IF NOT EXISTS favorite_tracks (
+                        trackId INTEGER NOT NULL,
+                        trackName TEXT,
+                        artistName TEXT,
+                        collectionName TEXT,
+                        artworkUrl100 TEXT,
+                        previewUrl TEXT,
+                        PRIMARY KEY(trackId)
+                    )
+                """.trimIndent())
+            }
+        }
 
         fun getDatabase(context: Context): AppDatabase{
             return INSTANCE ?: synchronized(this){
@@ -55,7 +72,7 @@ abstract class AppDatabase : RoomDatabase(){
                     AppDatabase::class.java,
                     "music_catalog_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
 
                 INSTANCE = instance
