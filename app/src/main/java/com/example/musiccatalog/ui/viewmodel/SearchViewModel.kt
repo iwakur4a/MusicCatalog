@@ -1,3 +1,4 @@
+
 package com.example.musiccatalog.ui.viewmodel
 
 import android.app.Application
@@ -18,13 +19,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 
-
 class SearchViewModel(application: Application) : AndroidViewModel(application){
     private val database = AppDatabase.getDatabase(application)
-   private val repository = MusicRepository(
-    database.playlistDao(),
-    database.playlistTrackDao(),
-    database.favoriteTrackDao()
+    private val repository = MusicRepository(
+        database.playlistDao(),
+        database.playlistTrackDao(),
+        database.favoriteTrackDao()
     )
     
     // Состояние экрана хранится в ViewModel и обновляется через Compose
@@ -33,6 +33,14 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     var artists by mutableStateOf<List<Artist>>(emptyList())
         private set
     var albums by mutableStateOf<List<Album>>(emptyList())
+        private set
+
+    // Подробности выбранного трека
+    var trackDetails by mutableStateOf<Track?>(null)
+        private set
+
+    // Треки выбранного альбома
+    var albumTracks by mutableStateOf<List<Track>>(emptyList())
         private set
     
     // Показывает, выполняется ли запрос
@@ -86,12 +94,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     fun search(query: String){
         if (query.isBlank()) return
         
-        // Запрос привязан к ViewModel
         viewModelScope.launch { 
             isLoading = true
             errorMessage = null
             
-            // finally сбрасывает индикатор загрузки при любом результате запроса
             try{
                 tracks = repository.searchTracks(query).results
             }
@@ -136,6 +142,48 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
             }
             catch (e: Exception){
                 errorMessage = e.message ?: "Неизвестная ошибка"
+            }
+            finally{
+                isLoading = false
+            }
+        }
+    }
+
+
+    // Получение подробностей трека
+    fun loadTrackDetails(trackId: Long){
+        viewModelScope.launch{
+            trackDetails = null
+            isLoading = true
+            errorMessage = null
+
+            try{
+                trackDetails = repository.getTrackDetails(trackId).results
+                    .firstOrNull {it.trackId == trackId}
+            }
+            catch (e: Exception){
+                errorMessage = e.message ?: "Не удалось загрузить подробности трека"
+            }
+            finally{
+                isLoading = false
+            }
+        }
+    }
+
+
+    // Получение треков альбома
+    fun loadAlbumTracks(collectionId: Long){
+        viewModelScope.launch{
+            albumTracks = emptyList()
+            isLoading = true
+            errorMessage = null
+
+            try{
+                albumTracks = repository.getAlbumTracks(collectionId).results
+                    .filter {it.trackId != null}
+            }
+            catch (e: Exception){
+                errorMessage = e.message ?: "Не удалось загрузить треки альбома"
             }
             finally{
                 isLoading = false
@@ -208,5 +256,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application){
     // Проверка, находится ли трек в избранном
     suspend fun isFavorite(trackId: Long): Boolean {
         return repository.isFavorite(trackId)
+    }
+    
+    
+    fun clearTrackDetails(){
+        trackDetails = null
     }
 }

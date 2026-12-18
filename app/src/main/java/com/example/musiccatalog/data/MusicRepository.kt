@@ -1,3 +1,4 @@
+
 package com.example.musiccatalog.data
 
 import com.example.musiccatalog.data.remote.RetrofitInstance
@@ -26,6 +27,14 @@ class MusicRepository(
     // Передача id в API
     suspend fun getArtistAlbums(artistId: Long) =
         RetrofitInstance.api.lookupAlbums(artistId)
+
+    // Получение подробностей трека
+    suspend fun getTrackDetails(trackId: Long) =
+        RetrofitInstance.api.lookupTrack(trackId)
+
+    // Получение треков альбома
+    suspend fun getAlbumTracks(collectionId: Long) =
+        RetrofitInstance.api.lookupAlbumTracks(collectionId)
     
     
     // Работа с плейлистами в базе данных
